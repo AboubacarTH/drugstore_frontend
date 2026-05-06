@@ -17,6 +17,7 @@ export default function POS() {
   const [payment, setPayment] = useState<'cash' | 'card' | 'insurance'>('cash');
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
+  const [notes, setNotes] = useState('');
   const [placing, setPlacing] = useState(false);
   const [receiptOrder, setReceiptOrder] = useState<any>(null);
 
@@ -68,12 +69,14 @@ export default function POS() {
         discount,
         customer_name: customerName || undefined,
         customer_phone: customerPhone || undefined,
+        notes: notes || undefined,
       });
       setReceiptOrder(data);
       setCart([]);
       setDiscount(0);
       setCustomerName('');
       setCustomerPhone('');
+      setNotes('');
       toast.success('Order placed!');
     } catch (err: any) {
       toast.error(err.response?.data?.message ?? 'Failed to place order');
@@ -118,7 +121,7 @@ export default function POS() {
   }
 
   return (
-    <div className="flex gap-5 h-[calc(100vh-8rem)]">
+    <div className="flex gap-5">
       {/* Products */}
       <div className="flex-1 flex flex-col min-w-0 space-y-4">
         <h1 className="text-xl font-bold text-white">Point of Sale</h1>
@@ -176,7 +179,7 @@ export default function POS() {
           <span className="ml-auto text-sm text-slate-400">{cart.length} items</span>
         </div>
 
-        <div className="overflow-y-auto p-3 space-y-2 min-h-64">
+        <div className="overflow-y-auto p-3 space-y-2 min-h-32">
           {cart.length === 0 && (
             <p className="text-slate-500 text-sm text-center py-8">Add products from the left</p>
           )}
@@ -212,6 +215,12 @@ export default function POS() {
             value={customerPhone} onChange={e => setCustomerPhone(e.target.value)}
             placeholder="Customer phone (optional)"
             className="w-full mt-2 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+          />
+          <textarea
+            value={notes} onChange={e => setNotes(e.target.value)}
+            placeholder="Notes (optional)"
+            rows={2}
+            className="w-full mt-2 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm resize-none"
           />
           <div className="flex gap-2">
             <input
