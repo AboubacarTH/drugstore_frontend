@@ -148,20 +148,20 @@ export default function POS() {
               onClick={() => addToCart(p)}
               disabled={p.stock_quantity === 0 || !p.is_active}
               className={clsx(
-                'bg-slate-900 border rounded-xl p-3 text-left transition hover:border-blue-500 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed',
-                'border-slate-800'
+                'bg-slate-900 border rounded-xl p-4 text-left transition hover:border-blue-500 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed',
+                'border-slate-800 flex flex-col items-start min-h-[7rem]'
               )}
             >
-              <div className="w-8 h-8 bg-blue-900/40 rounded-lg flex items-center justify-center mb-2">
-                <span className="text-sm">💊</span>
+              <div className="w-12 h-12 bg-blue-900/40 rounded-lg flex items-center justify-center mb-3">
+                <span className="text-xl">💊</span>
               </div>
-              <p className="text-sm font-medium text-white truncate">{p.name}</p>
-              <p className="text-xs text-slate-400 mt-0.5">{p.unit} · {fmt(p.price)}</p>
-              <p className={clsx('text-xs mt-1', p.stock_quantity <= p.reorder_level ? 'text-red-400' : 'text-slate-500')}>
+              <p className="text-base font-medium text-white truncate">{p.name}</p>
+              <p className="text-sm text-slate-400 mt-1">{p.unit} · {fmt(p.price)}</p>
+              <p className={clsx('text-sm mt-2', p.stock_quantity <= p.reorder_level ? 'text-red-400' : 'text-slate-500')}>
                 {p.stock_quantity} left
               </p>
               {p.requires_prescription && (
-                <span className="text-xs text-purple-400">Rx</span>
+                <span className="text-sm text-purple-400 mt-1">Rx</span>
               )}
             </button>
           ))}
@@ -176,7 +176,7 @@ export default function POS() {
           <span className="ml-auto text-sm text-slate-400">{cart.length} items</span>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-3 space-y-2">
+        <div className="overflow-y-auto p-3 space-y-2 min-h-64">
           {cart.length === 0 && (
             <p className="text-slate-500 text-sm text-center py-8">Add products from the left</p>
           )}
